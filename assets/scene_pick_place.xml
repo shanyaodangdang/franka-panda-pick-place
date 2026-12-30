@@ -1,0 +1,55 @@
+<mujoco model="panda pick place">
+  <!--
+    抓取放置场景：
+    1. 复用本地 Menagerie 的 Franka Panda（含夹爪）
+    2. 增加桌面、目标方块、放置区
+    3. 在夹爪指尖中点增加 grasp_site，作为后续 FK / 雅可比 / 控制的 TCP
+  -->
+  <include file="franka_emika_panda/panda.xml"/>
+
+  <!-- 覆盖网格目录：主文件在 assets/，网格在 franka_emika_panda/assets -->
+  <compiler angle="radian" meshdir="franka_emika_panda/assets" autolimits="true"/>
+
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="140" elevation="-25" offwidth="1280" offheight="720"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.15"/>
+    <material name="table_mat" rgba="0.55 0.40 0.28 1"/>
+    <material name="cube_mat" rgba="0.15 0.45 0.85 1"/>
+    <material name="place_mat" rgba="0.20 0.70 0.35 0.55"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 0 1.6" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- 桌面：Panda 基座在地面，桌子放在机械臂前方 -->
+    <body name="table" pos="0.55 0.00 0.20">
+      <geom name="table_top" type="box" size="0.35 0.40 0.20" material="table_mat"
+            friction="1.0 0.005 0.0001" condim="4"/>
+    </body>
+
+    <!-- 目标方块：边长 4 cm，带 freejoint，后续由接触力抓取 -->
+    <body name="cube" pos="0.50 0.00 0.42">
+      <freejoint name="cube_free"/>
+      <inertial pos="0 0 0" mass="0.05" diaginertia="1.333e-5 1.333e-5 1.333e-5"/>
+      <geom name="cube_geom" type="box" size="0.02 0.02 0.02" material="cube_mat"
+            friction="1.2 0.01 0.0001" condim="4" solref="0.01 1"/>
+    </body>
+
+    <!-- 放置区：贴在桌面上的薄标记，只用于视觉和成功判定 -->
+    <body name="place_zone" pos="0.50 0.22 0.401">
+      <geom name="place_geom" type="box" size="0.05 0.05 0.001" material="place_mat"
+            contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,13 @@
+{
+  "n_cases": 21,
+  "max_pos_err_m": 3.421937179708943e-15,
+  "max_rot_err_deg": 1.2821849646708028e-13,
+  "max_jacobian_err": 8.43769498715119e-15,
+  "max_mass_matrix_err": 1.199040866595169e-14,
+  "max_nonlinear_effects_err_nm": 3.623767952376511e-13,
+  "bench_iterations": 1000,
+  "fk_jacobian_mean_us": 19.810767043964006,
+  "fk_jacobian_p99_us": 32.88908097601961,
+  "full_kindyn_mean_us": 73.10836316901259,
+  "full_kindyn_p99_us": 108.16091991728172
+}

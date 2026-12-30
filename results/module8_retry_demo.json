@@ -1,0 +1,15 @@
+{
+  "attempt1_width_cm": 0.00459229206778938,
+  "attempt1_detected_fail": true,
+  "rescan_est_pos": [
+    0.4993425466497648,
+    0.08018683748291393,
+    0.41991230741720514
+  ],
+  "rescan_err_mm": 0.6890886313344139,
+  "attempt2_width_cm": 3.9928212254494415,
+  "final_phase": "DONE",
+  "lift_height_cm": 17.11375405245004,
+  "place_xy_err_mm": 2.8351155409719557,
+  "gif_path": "/home/czj/robot_projects/franka_panda_pick_place/results/pick_place_retry_demo.gif"
+}

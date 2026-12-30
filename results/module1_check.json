@@ -1,0 +1,32 @@
+{
+  "nq": 16,
+  "nv": 15,
+  "nu": 8,
+  "timestep": 0.002,
+  "home_tcp_pos": [
+    0.5544994780317353,
+    -3.208445212953584e-33,
+    0.5211024294875894
+  ],
+  "home_cube_pos": [
+    0.5,
+    0.0,
+    0.42
+  ],
+  "fk_pos_err_m": 0.0,
+  "fk_rot_err_deg": 0.0,
+  "fk_restore_err_m": 0.0,
+  "jacobian_shape": [
+    6,
+    7
+  ],
+  "jacobian_max_abs_err": 1.7323287249126906e-10,
+  "jacobian_fro_err": 3.2248271787729503e-10,
+  "hold_seconds": 1.0,
+  "hold_max_q_err_rad": 0.00658160573855798,
+  "hold_max_dq_rad_s": 0.05522201092798624,
+  "hold_max_tau_nm": 31.67904824525661,
+  "gripper_width_closed_m": 0.0002152716908682825,
+  "gripper_width_open_m": 0.07978517590595821,
+  "scene_image": "/home/czj/robot_projects/franka_panda_pick_place/results/module1_scene.png"
+}

@@ -1,0 +1,36 @@
+# 模块1：仿真场景与机器人接口配置
+xml_path: assets/scene_pick_place.xml
+# 模块2：独立机器人描述文件（仅含机械臂本体，不含桌子与方块，供 Pinocchio 解耦建模）
+robot_model_xml: assets/franka_emika_panda/panda.xml
+home_key: home
+
+# 末端 TCP：夹爪指尖中点，相对 hand 坐标系
+ee_site: grasp_site
+tcp_offset: [0.0, 0.0, 0.1034]
+
+arm_joint_names:
+  - joint1
+  - joint2
+  - joint3
+  - joint4
+  - joint5
+  - joint6
+  - joint7
+
+finger_joint_names:
+  - finger_joint1
+  - finger_joint2
+
+object_body: cube
+object_joint: cube_free
+place_body: place_zone
+table_body: table
+
+# 夹爪：两指开度之和，单位 m；执行器 ctrl 为 0~255
+gripper_max_width: 0.08
+gripper_open_ctrl: 255.0
+gripper_close_ctrl: 0.0
+
+# 默认物体初始位姿（世界系，四元数 wxyz）
+cube_init_pos: [0.50, 0.00, 0.42]
+cube_init_quat: [1.0, 0.0, 0.0, 0.0]

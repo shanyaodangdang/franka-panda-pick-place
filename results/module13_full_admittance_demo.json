@@ -1,0 +1,9 @@
+{
+  "cube_vision_err_mm": 1.655552078012874,
+  "place_vision_err_mm": 0.7791106333796006,
+  "wrist_admittance_yaw_deg": 25.683499930725436,
+  "peak_tau_z_nm": 0.05237466359550091,
+  "width_after_grasp_cm": 4.033514324584149,
+  "final_place_xy_err_mm": 10.061444019594164,
+  "gif_path": "/home/czj/robot_projects/franka_panda_pick_place/results/full_pipeline_admittance_demo.gif"
+}
